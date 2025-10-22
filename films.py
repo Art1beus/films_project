@@ -32,3 +32,27 @@ class MovieLibrary:
                 print(f'Фильм {title} был удалён из вашей библиотеки')
                 return
         print('Данный фильм не обнаружен')
+
+
+
+lib = MovieLibrary()
+
+while True:
+    print("Выберете команду взаимодействия: Показать/Добавить/Удалить/Выйти.")
+    hud = input("Ваша команда: ")
+    if hud == "Показать":
+        lib.show_films()
+    elif hud == "Добавить":
+        title = input("Название: ")
+        year = input("Год: ")
+        genre = input("Жанр: ")
+        director = input("Режиссёр: ")
+        lib.add_film(title, year, genre, director)
+    elif hud == "Удалить":
+        title = input("Название для удаления: ")
+        lib.del_film(title)
+    elif hud == "Выйти":
+        print("Производится выход...")
+        break
+    else:
+        print("Неизвестная команда!")
